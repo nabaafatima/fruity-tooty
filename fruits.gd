@@ -4,10 +4,10 @@ extends Area2D
 var fruitindex: int = 0
 signal caught(caughtindex: int)
 func setup(index:int, speed:float)-> void:
-	fruitindex = 0
+	fruitindex = index
 	fallspeed = speed
 	if fruitindex< fruittextures.size():
-		$Sprite2d.texture = fruittextures[fruitindex]
+		$Sprite2D.texture = fruittextures[fruitindex]
 func _process(delta: float) -> void:
 	position.y += fallspeed * delta
 	if position.y > get_viewport_rect().size.y + 100:

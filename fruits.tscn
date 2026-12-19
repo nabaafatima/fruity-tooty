@@ -10,6 +10,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_e01at"]
 
 [node name="fruits" type="Area2D" unique_id=299333418]
+scale = Vector2(0.4, 0.4)
 script = ExtResource("1_x38wb")
 fruittextures = Array[Texture2D]([ExtResource("2_3wkfm"), ExtResource("3_mwoal"), ExtResource("4_pltxu"), ExtResource("5_ldo3d"), ExtResource("6_onbof")])
 

@@ -6,9 +6,9 @@ var targetfruitindex : int = 0
 var targetfruitremaining : int = 1
 var isgameover : bool = false
 func _ready() -> void:
-	$canvasLayer/gameover. visible = false
+	$CanvasLayer/gameover. visible = false
 	picknewtarget()
-func _process(delta:float)-> void:
+func _process(_delta:float)-> void:
 	if isgameover and Input.is_action_just_pressed("ui_accept"):
 		get_tree().reload_current_scene()
 func picknewtarget()-> void:
@@ -18,10 +18,11 @@ func picknewtarget()-> void:
 	targetfruitremaining = randi_range(1,4)
 	update_ui()
 func update_ui() -> void:
-	$CanvasLayer/ScoreLabel.text = "Score: " + str(score)
-	$CanvasLayer/TargetIcon.texture = fruittextures[targetfruitindex]
-	$CanvasLayer/TargetCountLabel.text = "x " + str(targetfruitremaining)
+	$CanvasLayer/scorelabel.text = "Score: " + str(score)
+	$CanvasLayer/target.texture = fruittextures[targetfruitindex]
+	$CanvasLayer/targetcount.text = "x " + str(targetfruitremaining)
 func onspawntimertimeout()-> void:
+	print("TIMER FIRED! fruitscene = ", fruitscene)
 	if isgameover or fruitscene == null or fruittextures.is_empty():
 		return
 	var fruit = fruitscene.instantiate()
@@ -29,7 +30,7 @@ func onspawntimertimeout()-> void:
 	if randf() < 0.4:
 		choosenindex = targetfruitindex
 	else:
-		choosenindex = randi()*fruittextures.size()
+		choosenindex = randi()%fruittextures.size()
 	var fallspeed:= 350.0 + (score * 8.0)
 	var screenwidth:= get_viewport_rect().size.x
 	fruit.position = Vector2(randf_range(70, screenwidth - 70), -50)
@@ -48,13 +49,17 @@ func onfruitcaught(caughtindex: int)->void:
 		else:
 			update_ui()
 	else:
-		trigger_gameover()
+		gameover()
 func gameover()-> void:
 	isgameover = true
 	$spawntimer.stop()
 	$CanvasLayer/gameover.visible = true
-	$CanvasLayer/gameover/gamoverlabel.text = "Game Over! n/final score:"+ str(score) + "/n/nPress space or enter to retry"
+	$CanvasLayer/gameover/gameoverlabel.text = "Game Over! \nfinal score:"+ str(score) + "\n\nPress space or enter to retry"
 	
 		
 		
 	
+
+
+func _on_spawntimer_timeout() -> void:
+	pass # Replace with function body.
