@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bfo4rissjmk5i"]
+
+[ext_resource type="Script" uid="uid://dyoioadkllw1k" path="res://fruits.gd" id="1_x38wb"]
+[ext_resource type="Texture2D" uid="uid://xtfcavf2i55e" path="res://assets/cherry.png" id="2_3wkfm"]
+[ext_resource type="Texture2D" uid="uid://bgluxwih75kl8" path="res://assets/fruit 1.png" id="3_mwoal"]
+[ext_resource type="Texture2D" uid="uid://cuuubwunkn8kx" path="res://assets/New Project.png" id="4_pltxu"]
+[ext_resource type="Texture2D" uid="uid://7ckcbadw7jxb" path="res://assets/strawberry.png" id="5_ldo3d"]
+[ext_resource type="Texture2D" uid="uid://bqo7t7vuo7s1i" path="res://assets/watermelon.png" id="6_onbof"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e01at"]
+
+[node name="fruits" type="Area2D" unique_id=299333418]
+script = ExtResource("1_x38wb")
+fruittextures = Array[Texture2D]([ExtResource("2_3wkfm"), ExtResource("3_mwoal"), ExtResource("4_pltxu"), ExtResource("5_ldo3d"), ExtResource("6_onbof")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=344093106]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1662163570]
+shape = SubResource("CircleShape2D_e01at")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
