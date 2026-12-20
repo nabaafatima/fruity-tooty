@@ -11,7 +11,9 @@ You can play the game here:
 https://naba-059.itch.io/tooty-fruityy
 # Game preview
 It has 720*1280 pixels dimension
+
 <img width="482" height="810" alt="image" src="https://github.com/user-attachments/assets/3602cf45-48c9-4c7d-8669-0b7c77df4b68" />
+
 # Features
 - Speed increases with each point
 - Every right fruit caught increases score by 1
@@ -22,8 +24,8 @@ It has 720*1280 pixels dimension
 - language: G develop
 - Art: made in photopea by me!
 - Hosting: On itch.io using Web expoort from Godot
-# Keys/Movements
-| Move | key|
-| Basket left | Left arrow|
-| basket right | right arrow|
-| REtry | Space or enter|
+| Action | Key |
+| :--- | :--- |
+| Move Basket Left | Left Arrow |
+| Move Basket Right | Right Arrow |
+| Restart After Game Over | Space or Enter |
