@@ -24,6 +24,7 @@ It has 720*1280 pixels dimension
 - language: G develop
 - Art: made in photopea by me!
 - Hosting: On itch.io using Web expoort from Godot
+# Actions and Keys
 | Action | Key |
 | :--- | :--- |
 | Move Basket Left | Left Arrow |
